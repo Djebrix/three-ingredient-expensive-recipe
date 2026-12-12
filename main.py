@@ -13,12 +13,18 @@ LINE = (
 )
 
 
+def recipe_line() -> str:
+    # Works because charred tomato juices + burrata fat form the sauce,
+    # so three ingredients need no extra pan sauce or seasoning step.
+    return LINE
+
+
 def main() -> None:
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+        f.write(recipe_line() + "\n")
 
 
 if __name__ == "__main__":
